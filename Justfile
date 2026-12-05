@@ -135,20 +135,14 @@ clean-all: clean
 # ═══════════════════════════════════════════════════════════════════════════════
 
 # Run all tests
-test *args:
+test:
     #!/usr/bin/env bash
-    # A check that cannot fail is not a check. This recipe MUST be replaced at
-    # mint with the project's real test command; until then it fails loudly
-    # rather than printing "Tests passed!" over an empty run.
-    #
-    # Replace this whole body with one of:
-    #   cargo test --workspace {{args}}
-    #   mix test {{args}}
-    #   zig build test {{args}}
-    #   deno test {{args}}
-    echo "FAIL: \`just test\` has not been wired to a real test command yet." >&2
-    echo "      Edit the 'test' recipe in the Justfile before relying on this gate." >&2
-    exit 1
+    # Same command as the `test` job in .github/workflows/julia-ci.yml
+    # (Aqua package shape first, then test/cases/*.jl). Pkg.test() exits
+    # non-zero on any failure, so this gate fails loudly.
+    set -euo pipefail
+    command -v julia >/dev/null || { echo "FAIL: julia not found on PATH" >&2; exit 1; }
+    julia --project=. -e 'using Pkg; Pkg.test()'
 
 # Run tests with verbose output
 test-verbose:
@@ -241,31 +235,52 @@ fix: fmt
 
 # Format all source files [reversible: git checkout]
 fmt:
-    @echo "Formatting source files..."
-    # TODO: Replace with your formatter
-    # Examples:
-    #   cargo fmt
-    #   mix format
-    #   gleam format
-    #   deno fmt
+    #!/usr/bin/env bash
+    # Rewrites src/ and test/ (incl. test/cases/) in place with JuliaFormatter
+    # defaults, the same file set the CI `fmt` job checks.
+    set -euo pipefail
+    command -v julia >/dev/null || { echo "FAIL: julia not found on PATH" >&2; exit 1; }
+    julia -e '
+        using Pkg
+        Pkg.activate(temp = true)   # keep the repo Project.toml untouched
+        Pkg.add("JuliaFormatter")
+        using JuliaFormatter
+        ok = JuliaFormatter.format(["src", "test"]; verbose = true)
+        println(ok ? "already formatted" : "reformatted some files")'
 
-# Check formatting without changes
+# Check formatting without changes (same check as the CI `fmt` job)
 fmt-check:
-    @echo "Checking formatting..."
-    # TODO: Replace with your format check
-    # Examples:
-    #   cargo fmt --check
-    #   mix format --check-formatted
-    #   gleam format --check
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v julia >/dev/null || { echo "FAIL: julia not found on PATH" >&2; exit 1; }
+    julia -e '
+        using Pkg
+        Pkg.activate(temp = true)   # keep the repo Project.toml untouched
+        Pkg.add("JuliaFormatter")
+        using JuliaFormatter
+        bad = String[]
+        for dir in ("src", "test"), (root, _, files) in walkdir(dir), f in files
+            endswith(f, ".jl") || continue
+            path = joinpath(root, f)
+            text = read(path, String)
+            JuliaFormatter.format_text(text) == text || push!(bad, path)
+        end
+        isempty(bad) || (foreach(p -> @error("not formatted", file = p), bad); exit(1))
+        println("formatting OK")'
 
-# Run linter
+# Static analysis (same check as the CI `jet` job)
 lint:
-    @echo "Linting source files..."
-    # TODO: Replace with your linter
-    # Examples:
-    #   cargo clippy -- -D warnings
-    #   mix credo --strict
-    #   gleam check
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v julia >/dev/null || { echo "FAIL: julia not found on PATH" >&2; exit 1; }
+    julia -e '
+        using Pkg
+        Pkg.activate(temp = true)   # keep the repo Project.toml untouched
+        Pkg.develop(path = ".")
+        Pkg.add("JET")
+        using JET
+        using Protoctist
+        JET.test_package(Protoctist)'
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # RUN & EXECUTE
