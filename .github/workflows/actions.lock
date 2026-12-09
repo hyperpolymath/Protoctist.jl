@@ -10,7 +10,7 @@ workflows:
         - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
     '.github/workflows/deed-validate.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'hyperpolymath/deed-ecosystem@1a090bb2f4588a51a682edc4c570472ced0e67d8'
+        - 'hyperpolymath/deed-ecosystem@3d7121b1c9df380e2776b61aa741b115de45fcaa'
     '.github/workflows/dependabot-automerge.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/docker-build.yml':
@@ -18,8 +18,8 @@ workflows:
     '.github/workflows/dogfood-gate.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124'
-        - 'hyperpolymath/deed-ecosystem@1a090bb2f4588a51a682edc4c570472ced0e67d8'
-        - 'hyperpolymath/k9-ecosystem@dce103ae9dcadfc093cd13966ea8830ab3ae5f54'
+        - 'hyperpolymath/deed-ecosystem@3d7121b1c9df380e2776b61aa741b115de45fcaa'
+        - 'hyperpolymath/k9-ecosystem@e0a351067d23c8ee5740e76010bd50a9a502b72c'
     '.github/workflows/dogfood-summary.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/dot-wellknown-enforcement.yml':
@@ -45,7 +45,7 @@ workflows:
         - 'julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687'
     '.github/workflows/k9-validate.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'hyperpolymath/k9-ecosystem@dce103ae9dcadfc093cd13966ea8830ab3ae5f54'
+        - 'hyperpolymath/k9-ecosystem@e0a351067d23c8ee5740e76010bd50a9a502b72c'
     '.github/workflows/label-triage.yml': []
     '.github/workflows/labels.yml': []
     '.github/workflows/lock-sync-gate.yml': []
@@ -169,14 +169,14 @@ dependencies:
         commit: 'sha1-55556cf5ba71ba744695861503c13148d3915a5d'
         owner_id: 6759885
         repo_id: 1326697643
-    'hyperpolymath/deed-ecosystem@1a090bb2f4588a51a682edc4c570472ced0e67d8':
+    'hyperpolymath/deed-ecosystem@3d7121b1c9df380e2776b61aa741b115de45fcaa':
         ref: 'main'
-        commit: 'sha1-1a090bb2f4588a51a682edc4c570472ced0e67d8'
+        commit: 'sha1-3d7121b1c9df380e2776b61aa741b115de45fcaa'
         owner_id: 6759885
         repo_id: 1275649586
-    'hyperpolymath/k9-ecosystem@dce103ae9dcadfc093cd13966ea8830ab3ae5f54':
+    'hyperpolymath/k9-ecosystem@e0a351067d23c8ee5740e76010bd50a9a502b72c':
         ref: 'main'
-        commit: 'sha1-dce103ae9dcadfc093cd13966ea8830ab3ae5f54'
+        commit: 'sha1-e0a351067d23c8ee5740e76010bd50a9a502b72c'
         owner_id: 6759885
         repo_id: 1275650185
     'hyperpolymath/smtp-notify-action@v0.5.1':
