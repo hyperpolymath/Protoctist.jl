@@ -4,9 +4,209 @@
 [[ecosystem]]
 = Julia packages: the tested survey
 
-== Status
+== What was run
 
-The survey was still running when this revision was built. Each candidate
-package is being installed and loaded under Julia 1.13.4 in its own
-environment. Until the results are written here, no catalogue entry should
-be read as saying that a named Julia package works.
+[.lead]
+Every Julia package named in this catalogue as something to adopt or wrap
+was looked up in the General registry, installed in its own clean
+environment, and loaded. Eighteen packages that do the work the catalogue
+relies on were then called on a small input and checked against a value
+computed from the published formula.
+
+[horizontal]
+When:: 25 December 2026, Julia 1.13.5, Linux x86-64, 4 threads.
+Registry:: A clone of the General registry taken the same day. Versions are the latest registered.
+Install test:: `Pkg.add` then `using`, one environment per package, ten-minute limit.
+Functional test:: `docs/catalogue/evidence/julia_smoke.jl`; its output is `julia_smoke.out` beside it.
+Raw table:: `docs/catalogue/evidence/julia_survey.tsv`: every package, version, load result, time and licence.
+Licences:: Read from each project's licence file on its default branch. Re-check when a version is pinned.
+
+Of 61 registered packages, *56 installed and loaded*. Of the 19 functional
+checks, *17 passed*. The two that failed are findings about Protoctist, not
+about the packages (<<nhx-finding>>).
+
+A package that loads is not thereby correct. The functional checks are one
+small case each.
+
+== Results by domain
+
+In the last column, *✓* means the functional check passed, *–* means only
+installing and loading were tested, and *✗* means it failed.
+
+=== Sequences and alignment
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role in the catalogue
+
+| BioSequences | 3.5.3 | MIT | – | PC-B01: sequence types. [.st-adopt]#ADOPT#
+| FASTX | 2.2.0 | MIT | – | PC-B01: FASTA and FASTQ. [.st-adopt]#ADOPT#
+| BioAlignments | 3.1.0 | MIT | – | PC-B01, PC-C02: pairwise alignment. [.st-adopt]#ADOPT#
+| BioSymbols | 5.2.0 | MIT | – | Dependency of the above.
+| Kmers | 1.2.1 | MIT | – | PC-C01: k-mer words for a native classifier, if one is ever built.
+| MinHash | 0.2.2 | MIT | – | Alignment-free distances. Not used yet.
+| XAM | 0.4.2 | MIT | – | SAM and BAM. Not needed for amplicons.
+| SequenceVariation | 0.2.2 | MIT | – | Not used.
+| SeqFold | 0.8.0 | MIT | – | Primer secondary structure; possible aid for PC-B03.
+|===
+
+=== Binaries available as Julia artefact packages
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role
+
+| MAFFT_jll | 7.525.0 | MIT wrapper | ✓ runs | PC-D09: alignment. [.st-wrap]#WRAP# with no manual install.
+| MUSCLE_jll | 5.2.0 | MIT wrapper | ✓ runs | PC-D09: alternative aligner.
+| FastTree_jll | 2.1.11 | MIT wrapper | ✓ runs | PC-D09: approximate trees.
+| HMMER_jll | 3.4.0 | MIT wrapper | ✓ runs | PC-E08: `hmmalign` for placement alignment.
+| minimap2_jll | 2.28.0 | MIT wrapper | ✓ runs | Long-read mapping (PC-L03).
+|===
+
+The wrapper's licence is not the tool's. MAFFT is BSD, FastTree GPL-2.0,
+HMMER BSD, MUSCLE public domain and minimap2 MIT, from each project's own
+pages; recheck when a version is pinned.
+
+*Not registered:* artefact packages for IQ-TREE, RAxML-NG, EPA-ng, gappa and
+VSEARCH. Every name tried is absent from General. Those five [.st-wrap]#WRAP#
+entries therefore need the tool installed by hand or through Guix, and
+experiment E-5 must cover them. Building these artefacts is a contribution
+the project could make upstream to Yggdrasil, the build system for Julia
+artefacts (<<beyond>>).
+
+=== Trees and phylogenetics
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role
+
+| NeighborJoining | 0.2.2 | BSD | ✓ | PC-D03, PC-D06: canonical (`regNJ`) and exact fast (`dynamicNJ`, Clausen 2023) neighbour joining; `fastNJ` is heuristic. See below.
+| PhyloNetworks | 1.5.0 | MIT | ✓ | PC-D10, PC-F05: tree and network type, Newick, comparison.
+| Phylo | 0.6.0 | BSD | ✓ Newick, ✗ NHX | Trees used by Diversity.jl for phylogenetic diversity (PC-G06).
+| NewickTree | 0.4.0 | GPL-3.0 | ✗ NHX | Lightweight Newick. Copyleft.
+| PhyloTrees | 0.12.1 | MIT | – | Tree type with simulation. Not proposed.
+| PhyloModels | 0.4.1 | MIT | – | Substitution models. Not proposed.
+| PhyloSummaries | 0.1.2 | MIT | – | Consensus summaries (PC-D10).
+| PhyloBuilder | 0.2.1 | MIT | – | Tree building; overlaps Cladistics.jl. Not examined further.
+| PhylogenyIO | 0.1.1 | MIT | – | Tree I/O. Not examined further.
+| PhyloTools | 0.1.0 | MIT | – | Not examined.
+| MetaPhylo | 0.1.1 | MIT | – | Not examined.
+| MCPhylo, MCPhyloTree | 0.9.5, 1.1.7 | MIT | – | Bayesian phylogenetics. Out of scope.
+| PhyloMakie | 0.1.0 | MIT | – | PC-N04: tree figures.
+| PhyloPlots | 2.1.0 | MIT | ✗ load | Needs R through RCall; fails to load without R.
+| PhyloClustering | 0.2.0 | MIT | ✗ load | Precompilation fails on Julia 1.13.
+|===
+
+==== What the neighbour-joining check showed
+
+`regNJ` and `dynamicNJ` both returned the known tree on a five-taxon additive
+matrix. On 100 inputs with no ties (Euclidean distances between random
+points), both returned the same tree as an independent canonical
+implementation in every case; a separate run of 200 such inputs, on one and
+on four threads, gave the same. On 100 sets of tied 240-site p-distances
+they agreed with that implementation in 77 and 74 cases, because their tie
+rules differ from the one it uses, which is the expected result (PC-D05).
+
+This changes three entries. A maintained, permissively licensed Julia
+package already provides exact canonical and dynamic neighbour joining, so
+re-implementing them would add nothing. What it does not provide is the
+part this catalogue is about: a stated tie rule over a content-derived
+order, a tie report, exact arithmetic on rational p-distances, and an
+evidence status on the result. See the revised PC-D03, PC-D06 and PC-D07.
+
+=== Taxonomy
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role
+
+| AssignTaxonomy | 0.2.1 | MIT | – loads | PC-C01: a native Julia taxonomic classifier. Its method was not examined or tested; it is a candidate for E-2.
+| Taxonomy | 0.5.1 | MIT | – | NCBI taxonomy database access. Different ladder from PR2; useful for contaminant names.
+| NCBITaxonomy | 0.4.1 | MIT | – | The same purpose, from the EcoJulia side.
+| GBIF | 1.2.2 | MIT | – | Occurrence records. Not proposed.
+| BioServices | 0.4.1 | MIT | – | Web services (NCBI). Not proposed.
+|===
+
+=== Diversity and ecology
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role
+
+| Diversity | 0.6.7 | BSD | ✓ | PC-G02, PC-G06: Hill numbers, with phylogenetic forms through Phylo.jl. [.st-adopt]#ADOPT#
+| Microbiome | 0.11.0 | MIT | – | Community profile type. Candidate for the `ProtistRun` adapter (E-2).
+| BiobakeryUtils | 0.8.0 | MIT | – | MetaPhlAn tooling. Not relevant to amplicons.
+| EcoBase | 0.2.3 | MIT | – | Shared ecological interfaces.
+| SpatialEcology | 0.12.0 | MIT | – | Site-by-species matrices with coordinates.
+| CommunityEcology | 0.1.1 | MIT | – | Not examined.
+| EcologicalNetworks, SpeciesInteractionNetworks | 0.5.2, 0.0.1 | MIT | – | Interaction networks. Not proposed.
+| FlashWeave | 0.19.2 | GPL-3.0 | – | PC-K01: association networks. Copyleft; adopt only as an optional extension.
+| MicrobiomeAnalysis | 0.4.0 | MIT | ✗ load | Fails to precompile on Julia 1.13.
+| MicrobiomePlots | 0.1.0 | MIT | ✗ install | Its requirements cannot be met on current Julia.
+|===
+
+=== Statistics
+
+[cols="2,1,1,1,4",options="header"]
+|===
+| Package | Version | Licence | Check | Role
+
+| Distances | 0.10.12 | MIT | ✓ | PC-H01: Bray–Curtis, Jaccard. [.st-adopt]#ADOPT#
+| MultivariateStats | 0.10.5 | MIT | ✓ | PC-H04: principal coordinates. [.st-adopt]#ADOPT#
+| PERMANOVA | 0.2.0 | MIT | ✓ | PC-H05: permutational analysis of variance modelled on vegan's `adonis2`. [.st-adopt]#ADOPT#; no PERMDISP.
+| CoDa | 1.6.0 | MIT | ✓ | Log-ratio transforms. CompositionalDA.jl is preferred for PC-I02 because it makes the zero policy explicit.
+| MultipleTesting | 0.6.0 | MIT | ✓ | PC-I05: an alternative to CompositionalDA's `bh_adjust`.
+| HypothesisTests | 0.12.3 | MIT | – | Classical tests.
+| GLM, MixedModels | 1.9.5, 5.15.4 | MIT | – | Count models for PC-I04 once specified.
+| Clustering | 0.15.9 | MIT | – | Already a dependency of Cladistics.jl.
+| UMAP, TSne | 0.3.0, 1.4.0 | MIT, BSD | – | Embeddings. Not proposed: they distort distances.
+| PopGen | 0.9.7 | MIT | – | Population genetics. Out of scope.
+|===
+
+=== Figures
+
+GraphMakie 0.6.6 and D3Trees 0.3.8 load. BioMakie 0.4.4 fails to
+precompile on Julia 1.13. PhyloMakie is listed under trees.
+
+== Not found, so the catalogue builds them
+
+No registered Julia package was found for: UniFrac (PC-H02); PERMDISP beside
+PC-H05; the phylogenetic Kantorovich–Rubinstein distance and edge principal
+components (PC-E07); jplace reading and writing (PC-E01, already in
+Protoctist); contaminant identification by frequency or prevalence (PC-J02);
+iTOL export (PC-N02, already in Protoctist); and a DADA2-style denoiser
+(PC-B04). The search was by name against the whole General registry, with
+the terms phylo, newick, jplace, unifrac, permanova, taxonom, dada, vegan,
+amplicon, metabarcod, microbio, ecolog, placement and neighbo. A package
+under an unexpected name would have been missed.
+
+== Estate packages and the registry
+
+None of the estate's packages is registered in General: Protoctist,
+Cladistics, EpistemicTypes, EchoTypes, CompositionalDA, ZeroInflatedCounts
+and ResidualEvidenceTypes are all absent. Each is installed by URL.
+Cladistics.jl's README tells users to run `Pkg.add("Cladistics")`, which
+fails for that reason (<<beyond>>).
+
+[[nhx-finding]]
+== Finding: two Newick readers reject Protoctist's NHX trees
+
+Protoctist writes NHX annotations in bracketed comments,
+`Alveolata[&&NHX:rank=division:count=13]`. Its README says that a reader
+that skips comments sees plain Newick. Tested on a three-tip tree in both
+forms: PhyloNetworks.jl reads both; NewickTree.jl rejects the annotated
+string as malformed; Phylo.jl stops at the `&&`. Both of the last two read
+the same tree once the annotations are removed.
+
+So in Julia, today, the annotated tree does not reach two of the packages a
+user would reach for first. ETE, treeio and iTOL are the readers the README
+names as NHX-aware; they were not retested here. Two remedies, and the
+review should choose:
+
+* *Most elegant and correct:* keep the tree plain and carry the annotations
+  in a sidecar table keyed by node label, which every reader accepts. The
+  annotations are data about nodes, not syntax; they belong beside the tree.
+* *Most compatible today:* an option to write plain Newick alongside the NHX
+  file. Smaller change, two files to keep consistent.
+
+This is entry PC-N01, and the README's claim should be qualified either way.

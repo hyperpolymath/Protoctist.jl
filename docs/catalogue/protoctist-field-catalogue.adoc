@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 = The Protoctist Field Catalogue
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-Review draft 0.1, 2026-11-18: Methods, formulae, proof obligations and Julia packages for protist research. A proposal for review by BIOCEV.
+Review draft 0.2, 2026-12-25: Methods, formulae, proof obligations and Julia packages for protist research. A proposal for review by BIOCEV.
 :doctype: book
 :toc: macro
 :toclevels: 1
@@ -35,7 +35,7 @@ listed here. Each entry says what exists today, what was tested, and what is
 proposed.
 
 [horizontal]
-Status:: Review draft 0.1, 18 November 2026. Not a release announcement.
+Status:: Review draft 0.2, 25 December 2026. Not a release announcement. Draft 0.1 (18 November) lacked the package survey; 0.2 adds it and revises the entries it changed.
 Source:: `docs/catalogue/` in {repo}[hyperpolymath/Protoctist.jl]. This file is generated from AsciiDoc; the source is the authority.
 Licences:: Code `MPL-2.0`. This text and its figures `CC-BY-SA-4.0`. You may share and adapt the text with attribution, under the same licence.
 Author:: Jonathan D.A. Jewell, The Open University. Drafted with an AI assistant; the author answers for the content.

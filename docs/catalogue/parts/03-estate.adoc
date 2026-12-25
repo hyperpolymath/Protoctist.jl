@@ -189,13 +189,13 @@ The grade and the scope are that repository's own.
 | [.st-proven]#PROVEN#, PWG-3
 | PC-H05
 
-| Size-factor scaling: proportions sum to one and lie in stem:[[0,1]]
+| Size-factor scaling: proportions sum to one and lie in stem:[[0,1\]]
 | `Scaling.proportions-sum-to-1`, `proportions-bounded`
 | [.st-proven]#PROVEN#, PWG-3
 | PC-I01
 
 | Detection from a count stem:[y] under a noise bound stem:[n]: the candidate
-  latents are exactly stem:[[y \dot{-} n,\; y+n]]; the verdict is entailed iff
+  latents are exactly stem:[[y \dot{-} n,\; y+n\]]; the verdict is entailed iff
   stem:[n < y], refuted iff stem:[y = n = 0], unresolved otherwise
 | `MetaManifold-Evidence`, `Counts.verdict-sound`, `Bounds.view`
 | [.st-proven]#PROVEN# in Agda, re-proved in Rocq and Lean; PWG-3
