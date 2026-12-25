@@ -233,7 +233,7 @@ siblings.
 julia --project=. -e 'using Pkg; Pkg.test()'
 ----
 
-100 behaviour tests across types, trees, file formats and manifests. They run after
+139 behaviour tests across types, trees, file formats and manifests. They run after
 `Aqua.test_all` (11 checks), which covers method ambiguities, unbound type
 parameters, undefined exports, stale dependencies, compat bounds, type piracy
 and persistent tasks.
