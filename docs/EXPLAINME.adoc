@@ -343,7 +343,7 @@ cd Protoctist.jl
 julia --project=. -e 'using Pkg; Pkg.test()'
 ----
 
-The suite runs `Aqua.test_all` (11 checks) and then 100 behaviour tests. The
+The suite runs `Aqua.test_all` (11 checks) and then 139 behaviour tests. The
 tests that pin each decision are:
 
 [cols="1,3"]
