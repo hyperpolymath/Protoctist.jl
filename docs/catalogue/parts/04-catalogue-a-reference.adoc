@@ -116,7 +116,7 @@ Protoctist consumes assignments. It does not make them.
 
 [horizontal]
 Formula:: For a query with word set stem:[W] (8-mers) and genus stem:[G] with stem:[M] training sequences of which stem:[m(w)] contain word stem:[w], and stem:[P_w = \frac{n(w) + 1/2}{N + 1}] over all stem:[N] training sequences: stem:[P(w \mid G) = \frac{m(w) + P_w}{M + 1}] and stem:[\log P(S \mid G) = \sum_{w \in W} \log P(w \mid G)]. Confidence is the share of 100 bootstrap replicates, each on one eighth of the words, that return the same taxon.
-Decision:: [.st-wrap]#WRAP# DADA2 `assignTaxonomy`, IDTAXA or VSEARCH SINTAX. Reading their output is in 0.1.0.
+Decision:: [.st-wrap]#WRAP# DADA2 `assignTaxonomy`, IDTAXA or VSEARCH SINTAX. Reading their output is in 0.1.0. AssignTaxonomy.jl (MIT) is a registered native Julia classifier that installs and loads; whether it reproduces this formula on PR2 was not tested and is part of E-2.
 Estate:: The bootstrap value is the warrant's score; the threshold is the policy. Below threshold at a rank the row is `COLLAPSED` to the deepest rank that passes, and what lies below is the residual.
 Obligation:: PO-19.
 

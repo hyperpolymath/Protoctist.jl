@@ -20,6 +20,18 @@ is what would need to happen elsewhere, so that it can be tracked there.
   is registered is reported in <<ecosystem>>.
 | E-3
 
+| `BenjaminDoran/NeighborJoining.jl` (external)
+| Propose upstream: a tie rule over a content-derived order, a tie report, and generic element types so that rational p-distances run exactly (PC-D05 to PC-D07). Contact the maintainer before writing code.
+| E-3
+
+| `EvoArt/PERMANOVA.jl` (external)
+| Propose upstream: PERMDISP (PC-H05).
+| E-6
+
+| `JuliaPackaging/Yggdrasil` (external)
+| Build recipes for IQ-TREE, RAxML-NG, EPA-ng, gappa and VSEARCH, none of which has a Julia artefact package (<<ecosystem>>). Check each licence first.
+| E-5
+
 | `hyperpolymath/epistemic-types`
 | Row-insertion invariant; a rational instance; the chunk bound; the status
   homomorphism for rollup (PO-08b, PO-08e, PO-19).
@@ -83,3 +95,5 @@ These were noticed while preparing the draft and are not part of the proposal.
   include Julia, which looks like template residue.
 * The contamination strip in the iTOL export conveys its meaning by colour
   alone.
+* The README says a reader that skips comments sees plain Newick. NewickTree.jl
+  and Phylo.jl reject the NHX output (<<nhx-finding>>).

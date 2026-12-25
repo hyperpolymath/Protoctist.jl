@@ -20,7 +20,7 @@ Estate:: Descriptive only. No interval or test is implied.
 
 [horizontal]
 Formula:: stem:[{}^qD = \left(\sum_i p_i^{\,q}\right)^{1/(1-q)}] for stem:[q \ne 1], and stem:[{}^1D = \exp(H)]. stem:[{}^0D = S_{\text{obs}}], stem:[{}^2D = 1/\lambda] (Hill 1973; Jost 2006).
-Decision:: [.st-adopt]#ADOPT#.
+Decision:: [.st-adopt]#ADOPT# Diversity.jl (BSD); orders 0, 1 and 2 matched the formula in the smoke test.
 Obligation:: PO-10.
 
 === PC-G03 · Richness estimators
@@ -35,7 +35,7 @@ Obligation:: PO-21.
 === PC-G04 · Rarefaction and extrapolation
 
 [horizontal]
-Formula:: Expected richness in a subsample of size stem:[m]: stem:[E[S_m] = \sum_i \left[1 - \binom{N - n_i}{m}\Big/\binom{N}{m}\right]].
+Formula:: Expected richness in a subsample of size stem:[m]: stem:[E[S_m\] = \sum_i \left[1 - \binom{N - n_i}{m}\Big/\binom{N}{m}\right\]].
 Decision:: [.st-adopt]#ADOPT#. Whether to rarefy is the analyst's call; both sides of the debate are cited (McMurdie and Holmes 2014; Schloss 2024).
 Estate:: Rarefying is `p-attenuating`. The depth and the seed go in the manifest.
 Obligation:: PO-23.
@@ -51,8 +51,8 @@ Estate:: Needs branch lengths `Present`. On a taxonomy tree the request is `p-in
 === PC-G06 · Phylogenetic Hill numbers
 
 [horizontal]
-Formula:: With stem:[a_e] the relative abundance descending from edge stem:[e] and stem:[\bar T = \sum_e \ell_e a_e]: stem:[{}^q\bar D(\bar T) = \left[\sum_e \frac{\ell_e}{\bar T} a_e^{\,q}\right]^{1/(1-q)}] (Chao, Chiu and Jost 2010).
-Decision:: [.st-adopt]#ADOPT# if Diversity.jl with Phylo.jl passes the survey; otherwise [.st-build]#BUILD# on PC-F04.
+Formula:: With stem:[a_e] the relative abundance descending from edge stem:[e] and stem:[\bar T = \sum_e \ell_e a_e]: stem:[{}^q\bar D(\bar T) = \left[\sum_e \frac{\ell_e}{\bar T} a_e^{\,q}\right\]^{1/(1-q)}] (Chao, Chiu and Jost 2010).
+Decision:: [.st-adopt]#ADOPT# Diversity.jl with Phylo.jl if E-2 confirms the phylogenetic form; only its ordinary Hill numbers were tested. Otherwise [.st-build]#BUILD# on PC-F04.
 
 == H. Differences between samples
 
@@ -67,7 +67,7 @@ Estate:: Jaccard is `p-collapsing`: it sees presence only.
 === PC-H02 · UniFrac
 
 [horizontal]
-Unweighted:: stem:[U = \frac{\sum_e \ell_e\,|\mathbb{1}[a_e>0] - \mathbb{1}[b_e>0]|}{\sum_e \ell_e\,\max(\mathbb{1}[a_e>0], \mathbb{1}[b_e>0])}].
+Unweighted:: stem:[U = \frac{\sum_e \ell_e\,|\mathbb{1}[a_e>0\] - \mathbb{1}[b_e>0\]|}{\sum_e \ell_e\,\max(\mathbb{1}[a_e>0\], \mathbb{1}[b_e>0\])}].
 Weighted:: stem:[W = \sum_e \ell_e\,|a_e - b_e|], normalised by stem:[\sum_i d_i (a_i + b_i)] with stem:[d_i] the root-to-tip distance.
 Generalised:: stem:[\frac{\sum_e \ell_e (a_e + b_e)^{\alpha}\left|\frac{a_e - b_e}{a_e + b_e}\right|}{\sum_e \ell_e (a_e + b_e)^{\alpha}}] (Chen et al. 2012).
 Decision:: [.st-build]#BUILD# on PC-F04. No registered Julia implementation was found; the estate has one inside MetaManifold, checked against scikit-bio.
@@ -93,7 +93,7 @@ Estate:: Negative eigenvalues are reported with their share, not discarded silen
 
 [horizontal]
 Formula:: stem:[F = \frac{SS_A/(a-1)}{SS_W/(N-a)}], with stem:[SS_T = \frac1N\sum_{i<j} d_{ij}^2] and stem:[SS_W = \sum_g \frac{1}{n_g}\sum_{i<j \in g} d_{ij}^2] (Anderson 2001). The p-value is stem:[\frac{1 + \#\{F^\pi \ge F\}}{1 + P}] over stem:[P] permutations.
-Decision:: [.st-build]#BUILD# in Julia, with PERMDISP beside it. No registered Julia package was found; MetaManifold currently calls R.
+Decision:: [.st-adopt]#ADOPT# PERMANOVA.jl (MIT), modelled on vegan's `adonis2`; it detected a shifted group in the smoke test. [.st-build]#BUILD# PERMDISP, which it lacks, ideally upstream there. Its agreement with vegan is experiment E-6. MetaManifold currently calls R.
 Proved elsewhere:: [.st-proven]#PROVEN# that the smallest reachable p-value is stem:[1/(P+1)], and which terms are untestable because their labels are fixed within every block.
 Estate:: A p-value below its floor is impossible and is refused; a term whose labels never exchange has its p-value withheld. Exchangeability is an assumption the user states, not one a seed supplies.
 Obligation:: PO-16.
@@ -145,7 +145,7 @@ Proved elsewhere:: [.st-proven]#PROVEN#: stem:[q \ge p], stem:[q \le 1], order p
 === PC-J01 · Detection above a noise bound
 
 [horizontal]
-Rule:: With stem:[y] reads observed and noise at most stem:[n] in either direction, the candidate true counts are stem:[[\max(0, y-n),\, y+n]]. Present is entailed iff stem:[n < y]; refuted iff stem:[y = n = 0]; otherwise unresolved, with a witness each way.
+Rule:: With stem:[y] reads observed and noise at most stem:[n] in either direction, the candidate true counts are stem:[[\max(0, y-n),\, y+n\]]. Present is entailed iff stem:[n < y]; refuted iff stem:[y = n = 0]; otherwise unresolved, with a witness each way.
 Decision:: [.st-adopt]#ADOPT# the rule; [.st-core]#CORE# for carrying the verdict on a node.
 Proved elsewhere:: [.st-proven]#PROVEN# in MetaManifold-Evidence in Agda, Rocq and Lean.
 Estate:: The noise bound is a declared assumption, typically from negative controls. Without one, every nonzero count is unresolved.
@@ -167,7 +167,7 @@ Decision:: [.st-core]#CORE# as a noise bound for PC-J01: stem:[n_{ij} = \lceil \
 === PC-J04 · Site occupancy
 
 [horizontal]
-Model:: Site stem:[i] is occupied with probability stem:[\psi]; each of stem:[K] visits detects with probability stem:[p]. For a history with stem:[d] detections: stem:[L = \psi\, p^{d}(1-p)^{K-d} + (1-\psi)\,\mathbb{1}[d = 0]].
+Model:: Site stem:[i] is occupied with probability stem:[\psi]; each of stem:[K] visits detects with probability stem:[p]. For a history with stem:[d] detections: stem:[L = \psi\, p^{d}(1-p)^{K-d} + (1-\psi)\,\mathbb{1}[d = 0\]].
 Decision:: [.st-hold]#HOLD#. MetaManifold has a low-level estimator that is not yet a workflow; it needs repeated visits and refuses single-visit histories.
 
 == K. Associations and assembly
@@ -253,6 +253,8 @@ Obligation:: PO-25.
 
 [horizontal]
 What:: Newick with NHX comments carrying rank, counts and status. In 0.1.0.
+Tested:: PhyloNetworks.jl reads it; NewickTree.jl and Phylo.jl reject it (<<nhx-finding>>).
+Proposed:: Plain Newick with the annotations in a sidecar table keyed by node label, or a plain copy beside the NHX file. The review chooses.
 Decision:: [.st-core]#CORE#.
 
 === PC-N02 · iTOL datasets

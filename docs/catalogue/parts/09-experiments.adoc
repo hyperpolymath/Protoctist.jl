@@ -101,6 +101,7 @@ Performance is measured where it will be used, not in isolation.
   findings in <<obligations>>: rounding and input order each change the
   neighbour-joining tree on tied amplicon-length data.
 
-| Julia package survey
-| See <<ecosystem>>.
+| Julia package survey, Julia 1.13.5, 25 December 2026
+| 56 of 61 registered packages installed and loaded; 17 of 19 functional
+  checks passed. See <<ecosystem>>.
 |===

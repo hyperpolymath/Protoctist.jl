@@ -1,0 +1,80 @@
+package	registered_version	installed_version	loads	seconds	licence	repository
+BioSequences	3.5.3	3.5.3	yes	16	MIT	https://github.com/BioJulia/BioSequences.jl
+FASTX	2.2.0	2.2.0	yes	27	MIT	https://github.com/BioJulia/FASTX.jl
+BioAlignments	3.1.0	3.1.0	yes	18	MIT	https://github.com/BioJulia/BioAlignments.jl
+BioSymbols	5.2.0	5.2.0	yes	9	MIT	https://github.com/BioJulia/BioSymbols.jl
+XAM	0.4.2	0.4.2	yes	31	MIT	https://github.com/BioJulia/XAM.jl
+Kmers	1.2.1	1.2.1	yes	8	MIT	https://github.com/BioJulia/Kmers.jl
+MinHash	0.2.2	0.2.2	yes	5	MIT	https://github.com/jakobnissen/MinHash.jl
+SequenceVariation	0.2.2	0.2.2	yes	9	MIT	https://github.com/BioJulia/SequenceVariation.jl
+PopGen	0.9.7	0.9.7	yes	410	MIT	https://github.com/BioJulia/PopGen.jl
+PhyloNetworks	1.5.0	1.5.0	yes	287	MIT	https://github.com/JuliaPhylo/PhyloNetworks.jl
+Phylo	0.6.0	0.6.0	yes	378	BSD	https://github.com/EcoJulia/Phylo.jl
+PhyloTrees	0.12.1	0.12.1	yes	15	MIT	https://github.com/jangevaare/PhyloTrees.jl
+NewickTree	0.4.0	0.4.0	yes	19	GPL-3.0	https://github.com/arzwa/NewickTree.jl
+Phylogenies	not registered					
+MCPhylo	0.9.5	0.9.5	yes	567	MIT	https://github.com/erathorn/MCPhylo.jl
+PhyloPlots	2.1.0	2.1.0	no	43	MIT	https://github.com/JuliaPhylo/PhyloPlots.jl
+Microbiome	0.11.0	0.11.0	yes	33	MIT	https://github.com/EcoJulia/Microbiome.jl
+BiobakeryUtils	0.8.0	0.8.0	yes	18	MIT	https://github.com/EcoJulia/BiobakeryUtils.jl
+Diversity	0.6.7	0.6.7	yes	19	BSD	https://github.com/EcoJulia/Diversity.jl
+EcoBase	0.2.3	0.2.3	yes	9	MIT	https://github.com/EcoJulia/EcoBase.jl
+SpatialEcology	0.12.0	0.12.0	yes	20	MIT	https://github.com/EcoJulia/SpatialEcology.jl
+EcologicalNetworks	0.5.2	0.5.2	yes	29	MIT	https://github.com/EcoJulia/EcologicalNetworks.jl
+SpeciesInteractionNetworks	0.0.1	0.0.1	yes	52	MIT	https://github.com/PoisotLab/SpeciesInteractionNetworks.jl
+Distances	0.10.12	0.10.12	yes	5	MIT	https://github.com/JuliaStats/Distances.jl
+Clustering	0.15.9	0.15.9	yes	10	MIT	https://github.com/JuliaStats/Clustering.jl
+MultivariateStats	0.10.5	0.10.5	yes	9	MIT	https://github.com/JuliaStats/MultivariateStats.jl
+UMAP	0.3.0	0.3.0	yes	26	MIT	https://github.com/dillondaudert/UMAP.jl
+TSne	1.4.0	1.4.0	yes	39	BSD	https://github.com/lejon/TSne.jl
+CoDa	1.6.0	1.6.0	yes	17	MIT	https://github.com/JuliaEarth/CoDa.jl
+GLM	1.9.5	1.9.5	yes	14	MIT	https://github.com/JuliaStats/GLM.jl
+MixedModels	5.15.4	5.15.4	yes	167	MIT	https://github.com/JuliaStats/MixedModels.jl
+HypothesisTests	0.12.3	0.12.3	yes	15	MIT	https://github.com/JuliaStats/HypothesisTests.jl
+MultipleTesting	0.6.0	0.6.0	yes	14	MIT	https://github.com/juliangehring/MultipleTesting.jl
+FlashWeave	0.19.2	0.19.2	yes	84	GPL-3.0	https://github.com/meringlab/FlashWeave.jl
+NCBITaxonomy	0.4.1	0.4.1	yes	516	MIT	https://github.com/PoisotLab/NCBITaxonomy.jl
+GBIF	1.2.2	1.2.2	yes	51	MIT	https://github.com/PoisotLab/SpeciesDistributionToolkit.jl
+BioServices	0.4.1	0.4.1	yes	13	MIT	https://github.com/BioJulia/BioServices.jl
+BioMakie	0.4.4	0.4.4	no	330	MIT	https://github.com/BioJulia/BioMakie.jl
+GraphMakie	0.6.6	0.6.6	yes	468	MIT	https://github.com/MakieOrg/GraphMakie.jl
+D3Trees	0.3.8	0.3.8	yes	23	MIT	https://github.com/sisl/D3Trees.jl
+MAFFT_jll	7.525.0+0	7.525.0+0	yes	25	MIT	https://github.com/JuliaBinaryWrappers/MAFFT_jll.jl
+MUSCLE_jll	5.2.0+2	5.2.0+2	yes	23	MIT	https://github.com/JuliaBinaryWrappers/MUSCLE_jll.jl
+FastTree_jll	2.1.11+1	2.1.11+1	yes	25	MIT	https://github.com/JuliaBinaryWrappers/FastTree_jll.jl
+IQTREE_jll	not registered					
+iqtree2_jll	not registered					
+RAxML_NG_jll	not registered					
+raxml_ng_jll	not registered					
+epa_ng_jll	not registered					
+gappa_jll	not registered					
+HMMER_jll	3.4.0+0	3.4.0+0	yes	35	MIT	https://github.com/JuliaBinaryWrappers/HMMER_jll.jl
+vsearch_jll	not registered					
+VSEARCH_jll	not registered					
+minimap2_jll	2.28.0+0	2.28.0+0	yes	13	MIT	https://github.com/JuliaBinaryWrappers/minimap2_jll.jl
+Minimap2_jll	not registered					
+Mycelia	not registered					
+NeighborJoining	0.2.2	0.2.2	yes	9	BSD	https://github.com/BenjaminDoran/NeighborJoining.jl
+PhyloModels	0.4.1	0.4.1	yes	12	MIT	https://github.com/jangevaare/PhyloModels.jl
+SeqFold	0.8.0	0.8.0	yes	8	MIT	https://github.com/phlaster/SeqFold.jl
+Cladistics	not registered					
+EpistemicTypes	not registered					
+EchoTypes	not registered					
+Protoctist	not registered					
+CompositionalDA	not registered					
+ZeroInflatedCounts	not registered					
+ResidualEvidenceTypes	not registered					
+AssignTaxonomy	0.2.1	0.2.1	yes	11	MIT	https://github.com/EvoArt/AssignTaxonomy.jl
+CommunityEcology	0.1.1	0.1.1	yes	101	MIT	https://github.com/EvoArt/CommunityEcology.jl
+MicrobiomeAnalysis	0.4.0	0.4.0	no	146	MIT	https://github.com/JuliaTurkuDataScience/MicrobiomeAnalysis.jl
+MicrobiomePlots	0.1.0		no	11	MIT	https://github.com/BioJulia/MicrobiomePlots.jl
+PERMANOVA	0.2.0	0.2.0	yes	7	MIT	https://github.com/EvoArt/PERMANOVA.jl
+PhyloBuilder	0.2.1	0.2.1	yes	7	MIT	https://github.com/EvoArt/PhyloBuilder.jl
+PhylogenyIO	0.1.1	0.1.1	yes	6	MIT	https://github.com/EvoArt/PhylogenyIO.jl
+Taxonomy	0.5.1	0.5.1	yes	10	MIT	https://github.com/banhbio/Taxonomy.jl
+MetaPhylo	0.1.1	0.1.1	yes	85	MIT	https://github.com/banhbio/MetaPhylo.jl
+PhyloTools	0.1.0	0.1.0	yes	18	MIT	https://github.com/sigmap666/PhyloTools.jl
+PhyloMakie	0.1.0	0.1.0	yes	76	MIT	https://github.com/JuliaPhylo/PhyloMakie.jl
+PhyloSummaries	0.1.2	0.1.2	yes	13	MIT	https://github.com/JuliaPhylo/PhyloSummaries.jl
+PhyloClustering	0.2.0	0.2.0	no	142	MIT	https://github.com/solislemuslab/PhyloClustering.jl
+MCPhyloTree	1.1.7	1.1.7	yes	4	MIT	https://github.com/erathorn/MCPhyloTree.jl
