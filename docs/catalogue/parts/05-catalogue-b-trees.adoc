@@ -14,7 +14,7 @@ converts between its `TaxonomyTree` and a phylogeny through an extension.
 
 [horizontal]
 p-distance:: stem:[p = n_{\text{diff}} / L] over compared sites.
-Jukes–Cantor:: stem:[d = -\tfrac{3}{4}\ln\!\left(1 - \tfrac{4}{3}p\right)], defined for stem:[p < \tfrac34]. With gamma shape stem:[\alpha]: stem:[d = \tfrac34\alpha\left[(1-\tfrac43 p)^{-1/\alpha} - 1\right]].
+Jukes–Cantor:: stem:[d = -\tfrac{3}{4}\ln\!\left(1 - \tfrac{4}{3}p\right)], defined for stem:[p < \tfrac34]. With gamma shape stem:[\alpha]: stem:[d = \tfrac34\alpha\left[(1-\tfrac43 p)^{-1/\alpha} - 1\right\]].
 Kimura two-parameter:: With transition share stem:[P] and transversion share stem:[Q]: stem:[d = -\tfrac12\ln(1 - 2P - Q) - \tfrac14\ln(1 - 2Q)].
 Tamura–Nei:: With base frequencies stem:[\pi], stem:[\pi_R = \pi_A+\pi_G], stem:[\pi_Y = \pi_C+\pi_T], purine and pyrimidine transition shares stem:[P_1, P_2]: stem:[d = -k_1\ln w_1 - k_2\ln w_2 - k_3\ln w_3], where stem:[w_1 = 1 - \frac{\pi_R P_1}{2\pi_A\pi_G} - \frac{Q}{2\pi_R}], stem:[w_2 = 1 - \frac{\pi_Y P_2}{2\pi_C\pi_T} - \frac{Q}{2\pi_Y}], stem:[w_3 = 1 - \frac{Q}{2\pi_R\pi_Y}], stem:[k_1 = \frac{2\pi_A\pi_G}{\pi_R}], stem:[k_2 = \frac{2\pi_C\pi_T}{\pi_Y}], stem:[k_3 = 2\left(\pi_R\pi_Y - \frac{\pi_A\pi_G\pi_Y}{\pi_R} - \frac{\pi_C\pi_T\pi_R}{\pi_Y}\right)].
 Paralinear (LogDet):: With stem:[F] the stem:[4\times4] joint frequency matrix of a pair and stem:[\Pi_x, \Pi_y] its marginals: stem:[d = -\tfrac14 \ln \frac{\det F}{\sqrt{\det\Pi_x \det\Pi_y}}].
@@ -36,7 +36,7 @@ Criterion:: With stem:[r] clusters and row sums stem:[t_i = \sum_k d_{ik}], join
 Branch lengths:: stem:[\ell_{iu} = \tfrac12 d_{ij} + \frac{t_i - t_j}{2(r-2)}], stem:[\ell_{ju} = d_{ij} - \ell_{iu}].
 Update:: stem:[d_{uk} = \tfrac12\left(d_{ik} + d_{jk} - d_{ij}\right)].
 Cost:: stem:[\Theta(r^3)] time, stem:[\Theta(r^2)] memory.
-Decision:: [.st-adopt]#ADOPT# from Cladistics.jl.
+Decision:: [.st-adopt]#ADOPT# NeighborJoining.jl (BSD), whose `regNJ` returned the canonical tree on every untied test input (<<ecosystem>>). Cladistics.jl also has an implementation; the two should be compared before one is chosen as the default.
 Obligation:: PO-08.
 
 === PC-D04 · What neighbour joining guarantees
@@ -55,7 +55,7 @@ Decision:: [.st-core]#CORE# as documentation and as a reported diagnostic.
 What:: When the minimum of stem:[Q] is not unique, different valid trees exist, and packages return one depending on input order (Backeljau et al. 1996). RapidNJ and QuickTree return trees with nonzero Robinson–Foulds distance on 17 of 39 matrices in the SwiftNJ repository's own audit.
 Proposed rule:: The pair is the least stem:[(i,j)], stem:[j<i], among all pairs attaining the minimum, in an order of clusters derived from their content (a digest of each sequence), not from their position in the input. The tie count at every join is reported.
 Tested here:: On 300 generated sets of 6 to 24 sequences with 240 sites, every run had at least one tied join. With ties broken by input position, permuting the input changed the exact tree in 61 of 300 runs, and double precision gave a different tree from exact rationals in 34 of 300. That is why the order must come from content and the arithmetic must be stated (`docs/catalogue/evidence/`).
-Decision:: [.st-build]#BUILD# in Cladistics.jl. "The same tree as canonical neighbour joining" is defined only once a tie rule and an arithmetic are fixed.
+Decision:: [.st-build]#BUILD#, as a contribution to NeighborJoining.jl if its maintainer accepts it, otherwise in Cladistics.jl. Contributing upstream is the elegant arm: one implementation, used by everyone. "The same tree as canonical neighbour joining" is defined only once a tie rule and an arithmetic are fixed.
 Estate:: A join made at a tie is `BELIEF` about the topology: the data support that branch no better than the alternatives. A tree with tied joins says so.
 Obligation:: PO-08.
 
@@ -68,7 +68,7 @@ Bound:: Walking row stem:[i] of stem:[S] with running minimum stem:[q_{\min}], t
 Cost:: Worst case stem:[O(r^3)]; inserting a new row costs stem:[O(r\log r)]. Slower on redundant taxa and on distances concentrated in a small range. The later ERapidNJ replaces stem:[t_{\max}] with a per-row maximum.
 Proved:: [.st-proven]#PROVEN# in `epistemic-types`: `qBound-≤-Q` for any ordered group, using only reflexivity, transitivity, monotone addition, antitone negation and scaling by a natural number. No division or multiplication of distances is used. `skip-known` packages it: given a sorted row, a valid running maximum and an accepted exact comparison, nothing in the skipped part beats stem:[q_{\min}].
 Not proved:: That the row insertion maintains the two invariants; the cross-iteration reuse of bounds; the per-row bound of ERapidNJ; any rational instance (the integer instance is complete).
-Decision:: [.st-build]#BUILD# in Cladistics.jl, after experiment E-3.
+Decision:: [.st-adopt]#ADOPT# for the exact search itself: NeighborJoining.jl `dynamicNJ` (Clausen 2023) is exact and matched canonical neighbour joining on every untied test input. [.st-build]#BUILD# only the parts that package lacks (the tie rule, exact rational arithmetic, the status), after experiment E-3.
 Obligation:: PO-08.
 
 === PC-D07 · SwiftNJ and what a Julia successor should be
@@ -79,15 +79,15 @@ Mechanism:: No sorted rows. A dense single-precision matrix scanned eight column
 Reported:: Geometric-mean runtime 0.565 of RapidNJ's on 59 matrices, on one machine, single-threaded. A constant factor; the worst case stays cubic.
 Its correctness gate:: Up to 2,000 taxa, Robinson–Foulds distance zero against QuickTree. Above that, only agreement of total branch length within an unstated tolerance, and a different code path. No proof and no adversarial tie or rounding tests.
 Our reading:: The row bound is the RapidNJ rule and is covered by the Agda proof in exact arithmetic. The chunk bound is the same inequality with a tighter maximum, so the same proof shape applies; that is an obligation, not a result. In single precision the two sides of the chunk test are rounded independently, so a wrong skip within one unit in the last place of a tie is not excluded by the argument given.
-Proposal:: A Julia implementation in Cladistics.jl with three modes. `exact`: rational or integer distances, every comparison exact, result `FACTIVE`. `certified`: floating search, with every skip and every selection re-checked exactly or by a proved error bound before it is accepted. `fast`: floating throughout, result `BELIEF`, and labelled as such.
-Why build:: Three respects: a tree whose identity does not depend on rounding or input order; a status on the result; and no dependence on one instruction set. Speed parity with the Rust kernel is not claimed and would be measured.
-Decision:: [.st-build]#BUILD#, gated on E-3.
+Proposal:: Three modes, added to an existing Julia implementation rather than written anew (PC-D06). `exact`: rational or integer distances, every comparison exact, result `FACTIVE`. `certified`: floating search, with every skip and every selection re-checked exactly or by a proved error bound before it is accepted. `fast`: floating throughout, result `BELIEF`, and labelled as such.
+Why build:: Three respects in which no existing implementation is better: a tree whose identity does not depend on rounding or input order; a status on the result; and no dependence on one instruction set. Speed is not one of them. A Julia port of SwiftNJ's chunk pruning is not proposed; E-3 times `dynamicNJ` against RapidNJ and the SwiftNJ binary instead.
+Decision:: [.st-build]#BUILD# the three modes only, gated on E-3.
 Obligation:: PO-08.
 
 === PC-D08 · Variance-weighted and minimum-evolution trees
 
 [horizontal]
-BIONJ:: Same selection; reduction stem:[d_{uk} = \lambda(d_{ik} - \ell_{iu}) + (1-\lambda)(d_{jk} - \ell_{ju})] with stem:[\lambda = \tfrac12 + \frac{\sum_{k}(v_{jk} - v_{ik})}{2(r-2)v_{ij}}] clamped to stem:[[0,1]] (Gascuel 1997).
+BIONJ:: Same selection; reduction stem:[d_{uk} = \lambda(d_{ik} - \ell_{iu}) + (1-\lambda)(d_{jk} - \ell_{ju})] with stem:[\lambda = \tfrac12 + \frac{\sum_{k}(v_{jk} - v_{ik})}{2(r-2)v_{ij}}] clamped to stem:[[0,1\]] (Gascuel 1997).
 FastME:: Searches the balanced minimum-evolution length of PC-D04 by taxon insertion and subtree moves (Desper and Gascuel 2002; Lefort et al. 2015).
 Decision:: [.st-hold]#HOLD#. Neither returns the neighbour-joining tree, and neither was asked for.
 

@@ -1,0 +1,22 @@
+NeighborJoining   regNJ recovers the 5-taxon additive tree                      PASS
+NeighborJoining   dynamicNJ recovers the 5-taxon additive tree                  PASS
+                  on tied 240-site p-distances: regNJ = canonical 77/100, dynamicNJ 74/100 (tie rules differ)
+NeighborJoining   regNJ and dynamicNJ = canonical NJ on untied input (100 cases)PASS
+NewickTree        reads a Protoctist NHX tree                                   ERROR: "Malformed Newick string '((Ciliophora[&&NHX:rank=subdivision:count=10],Dinoflagellata[&&NHX:rank=subdivision:count=3])Alveolata[&&NHX:rank=division:count=13],C
+Phylo             parses a Newick tree with branch lengths                      PASS
+Phylo             parses a Protoctist NHX tree                                  ERROR: Unexpected LAZY_AND token '&&' instead of '&'
+PhyloNetworks     reads Newick and counts tips                                  PASS
+Diversity         Hill numbers q=0,1,2 match the formula                        PASS
+Distances         Bray-Curtis matches sum|x-y|/sum(x+y)                         PASS
+MultivariateStats classical MDS of the 5-taxon matrix returns 2 coordinates     PASS
+CoDa              clr of a composition sums to zero                             PASS
+MultipleTesting   BH adjustment matches the step-up formula                     PASS
+PERMANOVA         detects a shifted group (p < 0.05, 999 permutations)          PASS
+AssignTaxonomy    loads and exports a classifier                                PASS
+MAFFT_jll         binary runs (mafft --version)                                 PASS
+FastTree_jll      binary runs (fasttree -expert)                                PASS
+HMMER_jll         binary runs (hmmalign -h)                                     PASS
+MUSCLE_jll        binary runs (muscle -version)                                 PASS
+minimap2_jll      binary runs (minimap2 --version)                              PASS
+
+Julia 1.13.5; 17 of 19 checks passed.

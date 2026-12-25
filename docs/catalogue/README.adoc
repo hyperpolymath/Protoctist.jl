@@ -13,6 +13,8 @@ listed.
 * `review-sheet.csv`: one row per entry, for a reviewer's marks. Generated.
 * `evidence/obligation_checks.jl` and its `.out`: the tests behind the
   "TESTED" rows of the obligation register.
+* `evidence/julia_survey.tsv`, `evidence/julia_smoke.jl` and its `.out`: the
+  Julia package survey behind Part VIII.
 
 == Building
 
