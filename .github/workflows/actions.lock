@@ -50,7 +50,7 @@ workflows:
     '.github/workflows/labels.yml': []
     '.github/workflows/lock-sync-gate.yml': []
     '.github/workflows/main-estate-audit.yml':
-        - 'hyperpolymath/cicd-suite@55556cf5ba71ba744695861503c13148d3915a5d'
+        - 'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e'
     '.github/workflows/mirror.yml':
         - 'metadatastician/standards@cf8f91219d80da55cf8cbbfcd587d00c2d8798ed'
     '.github/workflows/ossf-best-practices.yml':
@@ -171,11 +171,6 @@ dependencies:
         commit: 'sha1-0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d'
         owner_id: 75048950
         repo_id: 623796603
-    'hyperpolymath/cicd-suite@55556cf5ba71ba744695861503c13148d3915a5d':
-        ref: 'main'
-        commit: 'sha1-55556cf5ba71ba744695861503c13148d3915a5d'
-        owner_id: 6759885
-        repo_id: 1326697643
     'hyperpolymath/deed-ecosystem@0e02a4880013762e92cf5e3f40952bab8a0be412':
         ref: 'main'
         commit: 'sha1-0e02a4880013762e92cf5e3f40952bab8a0be412'
@@ -186,6 +181,58 @@ dependencies:
         commit: 'sha1-410488f2bc3d8b2539ddf19834b6e1bea9b16ec2'
         owner_id: 6759885
         repo_id: 1275650185
+    'hyperpolymath/proven-cicd-and-workflows@0a1cb520bca15c2bb7bf5f4062bf1d2e7359589b':
+        ref: '0a1cb520bca15c2bb7bf5f4062bf1d2e7359589b'
+        commit: 'sha1-0a1cb520bca15c2bb7bf5f4062bf1d2e7359589b'
+        owner_id: 6759885
+        repo_id: 1326697643
+    'hyperpolymath/proven-cicd-and-workflows@35868f090e4e42b142374d156f2d49a22ad577fd':
+        ref: '35868f090e4e42b142374d156f2d49a22ad577fd'
+        commit: 'sha1-35868f090e4e42b142374d156f2d49a22ad577fd'
+        owner_id: 6759885
+        repo_id: 1326697643
+    'hyperpolymath/proven-cicd-and-workflows@3c2d4028d7203097f3c54106556e20947f9e04ef':
+        ref: '3c2d4028d7203097f3c54106556e20947f9e04ef'
+        commit: 'sha1-3c2d4028d7203097f3c54106556e20947f9e04ef'
+        owner_id: 6759885
+        repo_id: 1326697643
+    'hyperpolymath/proven-cicd-and-workflows@697f55976adcad39740b43dba8d0e02a029c2184':
+        ref: '697f55976adcad39740b43dba8d0e02a029c2184'
+        commit: 'sha1-697f55976adcad39740b43dba8d0e02a029c2184'
+        owner_id: 6759885
+        repo_id: 1326697643
+    'hyperpolymath/proven-cicd-and-workflows@88c55e28f37b8dfc5a435e86f548737997746cc9':
+        ref: '88c55e28f37b8dfc5a435e86f548737997746cc9'
+        commit: 'sha1-88c55e28f37b8dfc5a435e86f548737997746cc9'
+        owner_id: 6759885
+        repo_id: 1326697643
+    'hyperpolymath/proven-cicd-and-workflows@c519c4520afbfe48f16aceb0706d7cfb1d649994':
+        ref: 'c519c4520afbfe48f16aceb0706d7cfb1d649994'
+        commit: 'sha1-c519c4520afbfe48f16aceb0706d7cfb1d649994'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'hyperpolymath/deed-ecosystem@f9d999b60cb5f383679ea19912bcdc49c944973a'
+            - 'hyperpolymath/k9-ecosystem@2155aa26a21758f2ba119f61bc7e0e1981c106fb'
+    'hyperpolymath/proven-cicd-and-workflows@ccc291461f2a0eecc96112c186a6bcab8720341e':
+        ref: 'ccc291461f2a0eecc96112c186a6bcab8720341e'
+        commit: 'sha1-ccc291461f2a0eecc96112c186a6bcab8720341e'
+        owner_id: 6759885
+        repo_id: 1326697643
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+            - 'hyperpolymath/proven-cicd-and-workflows@0a1cb520bca15c2bb7bf5f4062bf1d2e7359589b'
+            - 'hyperpolymath/proven-cicd-and-workflows@35868f090e4e42b142374d156f2d49a22ad577fd'
+            - 'hyperpolymath/proven-cicd-and-workflows@3c2d4028d7203097f3c54106556e20947f9e04ef'
+            - 'hyperpolymath/proven-cicd-and-workflows@697f55976adcad39740b43dba8d0e02a029c2184'
+            - 'hyperpolymath/proven-cicd-and-workflows@88c55e28f37b8dfc5a435e86f548737997746cc9'
+            - 'hyperpolymath/proven-cicd-and-workflows@c519c4520afbfe48f16aceb0706d7cfb1d649994'
+            - 'hyperpolymath/proven-cicd-and-workflows@fdc8793d26b0c2ed468dd18eae8eba6c06ecb44e'
+    'hyperpolymath/proven-cicd-and-workflows@fdc8793d26b0c2ed468dd18eae8eba6c06ecb44e':
+        ref: 'fdc8793d26b0c2ed468dd18eae8eba6c06ecb44e'
+        commit: 'sha1-fdc8793d26b0c2ed468dd18eae8eba6c06ecb44e'
+        owner_id: 6759885
+        repo_id: 1326697643
     'hyperpolymath/smtp-notify-action@v0.5.1':
         ref: 'v0.5.1'
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
